@@ -548,6 +548,41 @@
     <!-- =========================================================
          EASY CONFIGURATION & BILINGUAL LOGIC
          ========================================================= -->
+    // Auto-load Approved Reviews from Google Sheet
+async function loadApprovedReviewsFromSheet() {
+  try {
+    const res = await fetch(CLINIC_CONFIG.FEEDBACK_API_URL);
+    const data = await res.json();
+    if (!Array.isArray(data) || data.length === 0) return;
+
+    // Jo bhi section testimonials dikha raha hai usme reviews update karega
+    const container = document.querySelector('#testimonials-list, .testimonials-grid, [id*="testimonial"]');
+    if (!container) return;
+
+    container.innerHTML = data.map(r => `
+      <div style="background:#fff; padding:20px; border-radius:14px; border:1px solid #d8f3dc; box-shadow:0 4px 12px rgba(0,0,0,0.04);">
+        <p style="font-style:italic; color:#334155; margin-bottom:12px;">"${r.text}"</p>
+        <strong style="color:#2D6A4F;">${r.name}</strong>
+        <div style="font-size:0.85rem; color:#64748b;">${r.issue || ''}</div>
+      </div>
+    `).join('');
+  } catch (err) {
+    console.log("Reviews could not be loaded from Sheet:", err);
+  }
+}
+
+// Form Submit: Seedha Google Sheet mein "Pending" save karega
+function submitFeedbackToSheet(name, issue, text) {
+  return fetch(CLINIC_CONFIG.FEEDBACK_API_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ name, issue, text })
+  });
+}
+
+// Page load hote hi Sheet se Approved reviews uthayega
+window.addEventListener("DOMContentLoaded", loadApprovedReviewsFromSheet);
     <script>
         /* ---------------------------------------------------------
            1. CLINIC CONFIGURATION (Update phone number anytime here)
@@ -555,6 +590,7 @@
         const CLINIC_CONFIG = {
             whatsappNumber: "916306351584", // Digits only with country code 91
             displayPhone: "+91 6306351584",
+            FEEDBACK_API_URL: "https://script.google.com/macros/s/AKfycbyQVAAYHNsbe9Kfh8rfYVu6OzIQZdbMhbsVokUh42rgZEjLLU5WER94Q7zWbAjfo0W1pg/exec",
             address: "Central Bank Rd, Railway Ganj, Avas Vikas Colony (Civil Lines), Hardoi, UP 241001",
             // Winter months: November (10), December (11), January (0), February (1)
             winterMonths: [10, 11, 0, 1]
@@ -1139,9 +1175,8 @@
                 ? `|| जय माता दी ||\nनमस्ते डॉ. डी. पी. सिंह,\nमैं *अपेक्षा होम्योपैथिक क्लिनिक* में अपॉइंटमेंट बुक करना चाहता/चाहती हूँ।\n\n• *नाम:* ${name}\n• *उम्र:* ${age}\n• *मोबाइल:* ${phone}\n• *समस्या:* ${concern}\n• *तारीख:* ${date}\n• *समय:* ${slot}` + (message ? `\n• *संदेश:* ${message}` : ``)
                 : `|| Jai Mata Di ||\nHello Dr. D.P. Singh,\nI would like to book an appointment at *Apeksha Homeopathic Clinic*.\n\n• *Patient Name:* ${name}\n• *Age:* ${age}\n• *Phone:* ${phone}\n• *Concern:* ${concern}\n• *Preferred Date:* ${date}\n• *Time Slot:* ${slot}` + (message ? `\n• *Message:* ${message}` : ``);
 
-            window.open(`https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`, '_blank', 'noopener,noreferrer');
-        }
-
+           submitFeedbackToSheet(name, issue, text);
+alert("Thank you! Aapka feedback Dr. D.P. Singh ke approval ke liye bhej diya gaya hai.");
         function handleFeedback(e) {
             e.preventDefault();
             const name = document.getElementById('fbName').value.trim();
