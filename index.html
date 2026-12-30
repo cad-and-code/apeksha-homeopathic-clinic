@@ -807,8 +807,7 @@
       const date = document.getElementById("p-date").value;
       const note = document.getElementById("p-note").value.trim();
 
-     const msg = `Namaste Dr. D.P. Singh (Apeksha Homeopathic Clinic),\nAppointment Request:\n- Name: ${name}\n- Age: ${age}\n- Concern: ${issue}\n- Preferred Date: ${date}\n- Preferred Slot: ${slot}${note ? "\n- Message: " + note : ""}`;
-    
+     const msg = `Namaste Dr. D.P. Singh (Apeksha Homeopathic Clinic),\nAppointment Request:\n- Name: ${name}\n- Age: ${age}\n- Concern: ${issue}\n- Preferred Date: ${date}\n- Preferred Slot: ${slot}${note ? "\n- Message: " + note : ""}`;    
       // Feedback -> Google Sheet (Pending)
     document.getElementById("feedback-form").addEventListener("submit", async (e) => {
       e.preventDefault();
