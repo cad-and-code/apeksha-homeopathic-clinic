@@ -401,7 +401,7 @@
           <h3 id="winter-title" style="color:var(--primary); margin-bottom:10px;">Winter Schedule (Nov – Mar)</h3>
           <div class="timing-row"><span id="w-mon-label">Mon – Sat (Morning)</span><strong>11:00 AM – 3:00 PM</strong></div>
           <div class="timing-row"><span id="w-eve-label">Mon – Sat (Evening)</span><strong>5:00 PM – 9:00 PM</strong></div>
-          <div class="timing-row"><span id="w-sun-label">Sunday</span><strong>9:00 AM – 3:00 PM</strong></div>
+          <div class="timing-row"><span id="w-sun-label">Sunday</span><strong>11:00 AM – 3:00 PM</strong></div>
         </div>
       </div>
     </div>
@@ -438,6 +438,10 @@
                 <option value="Evening">Evening OPD</option>
               </select>
             </div>
+            <div class="form-group">
+  <label id="lbl-date">Preferred Date *</label>
+  <input type="date" id="p-date" required />
+</div>
           </div>
           <div class="form-group">
             <label id="lbl-note">Brief Message (Optional)</label>
@@ -572,6 +576,7 @@
         lblAge: "Age *",
         lblIssue: "Health Concern *",
         lblSlot: "Preferred Slot *",
+        lblDate: "Preferred Date *",
         lblNote: "Brief Message (Optional)",
         btnBookSubmit: "Send Appointment Request on WhatsApp",
         revHeading: "Patient Experiences",
@@ -626,6 +631,7 @@
         lblAge: "उम्र *",
         lblIssue: "स्वास्थ्य समस्या *",
         lblSlot: "पसंदीदा समय *",
+        lblDate: "पसंदीदा तारीख *",
         lblNote: "संक्षिप्त संदेश (वैकल्पिक)",
         btnBookSubmit: "WhatsApp पर अपॉइंटमेंट अनुरोध भेजें",
         revHeading: "मरीजों के अनुभव",
@@ -675,6 +681,7 @@
       document.getElementById("lbl-age").textContent = t.lblAge;
       document.getElementById("lbl-issue").textContent = t.lblIssue;
       document.getElementById("lbl-slot").textContent = t.lblSlot;
+      document.getElementById("lbl-date").textContent = t.lblDate;
       document.getElementById("lbl-note").textContent = t.lblNote;
       document.getElementById("btn-book-submit").textContent = t.btnBookSubmit;
       document.getElementById("rev-heading").textContent = t.revHeading;
@@ -797,12 +804,10 @@
       const age = document.getElementById("p-age").value.trim();
       const issue = document.getElementById("p-issue").value;
       const slot = document.getElementById("p-slot").value;
+      const date = document.getElementById("p-date").value;
       const note = document.getElementById("p-note").value.trim();
 
-      const msg = `Namaste Dr. D.P. Singh (Apeksha Homeopathic Clinic),\nAppointment Request:\n- Name: ${name}\n- Age: ${age}\n- Concern: ${issue}\n- Preferred Slot: ${slot}${note ? "\n- Message: " + note : ""}`;
-      window.open(`https://wa.me/91${CLINIC_CONFIG.phone}?text=${encodeURIComponent(msg)}`, "_blank");
-    });
-
+     const msg = `Namaste Dr. D.P. Singh (Apeksha Homeopathic Clinic),\nAppointment Request:\n- Name: ${name}\n- Age: ${age}\n- Concern: ${issue}\n- Preferred Date: ${date}\n- Preferred Slot: ${slot}${note ? "\n- Message: " + note : ""}`;
     // Feedback -> Google Sheet (Pending)
     document.getElementById("feedback-form").addEventListener("submit", async (e) => {
       e.preventDefault();
